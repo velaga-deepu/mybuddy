@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvokeSerRuntimeEndpoints",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:InvokeAgentRuntime",
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:779846793960:runtime/mybuddy_mybuddy_ser-4vOZGkDDmp",
+        "arn:aws:bedrock-agentcore:us-east-1:779846793960:runtime/mybuddy_mybuddy_ser-4vOZGkDDmp/runtime-endpoint/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "region": "us-east-1",
+  "userPoolId": "us-east-1_XXXXXXXXX",
+  "userPoolClientId": "xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "voiceRuntimeArn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/myBuddyVoice-XXXXXXXXXX"
+}

@@ -1,0 +1,19 @@
+[project]
+name = "mybuddy-ser"
+version = "0.1.0"
+description = "mybuddy speech emotion recognition runtime (wav2vec2 + prosody)"
+requires-python = ">=3.12"
+dependencies = [
+    "bedrock-agentcore>=1.28,<2",
+    "numpy>=2.0",
+    "torch>=2.6",
+    "transformers>=4.51,<5",
+    "huggingface_hub>=0.30",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
