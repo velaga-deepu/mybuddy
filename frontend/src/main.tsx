@@ -27,6 +27,18 @@ const authComponents = {
 
 loadConfig()
   .then((cfg) => {
+    if (cfg.localMode && cfg.voiceLocalUrl) {
+      // Local dev mode: skip Cognito entirely and talk straight to the local voice agent.
+      root.render(
+        <StrictMode>
+          <ErrorBoundary>
+            <App cfg={cfg} username="local-dev" signOut={() => window.location.reload()} />
+          </ErrorBoundary>
+        </StrictMode>,
+      );
+      return;
+    }
+
     // Existing Cognito user pool "myBuddy" (created by infra/), signing in by username.
     Amplify.configure({
       Auth: { Cognito: { userPoolId: cfg.userPoolId, userPoolClientId: cfg.userPoolClientId, loginWith: { username: true } } },

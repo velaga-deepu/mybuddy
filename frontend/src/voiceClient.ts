@@ -37,16 +37,27 @@ export class VoiceSession {
 
   async start(voice = 'tiffany'): Promise<void> {
     this.handlers.onState('connecting');
-    const token = (await fetchAuthSession()).tokens?.accessToken?.toString();
-    if (!token) throw new Error('Not signed in');
     await this.player.resume();
 
-    const sessionId = crypto.randomUUID();
-    const url =
-      `wss://bedrock-agentcore.${this.cfg.region}.amazonaws.com/runtimes/` +
-      `${encodeURIComponent(this.cfg.voiceRuntimeArn)}/ws` +
-      `?X-Amzn-Bedrock-AgentCore-Runtime-Session-Id=${sessionId}`;
-    const ws = new WebSocket(url, [`base64UrlBearerAuthorization.${base64Url(token)}`, 'base64UrlBearerAuthorization']);
+    let url: string;
+    let protocols: string[] | undefined;
+
+    if (this.cfg.localMode && this.cfg.voiceLocalUrl) {
+      // Local dev: connect directly to the local voice agent, no Cognito token needed.
+      url = this.cfg.voiceLocalUrl;
+      protocols = undefined;
+    } else {
+      const token = (await fetchAuthSession()).tokens?.accessToken?.toString();
+      if (!token) throw new Error('Not signed in');
+      const sessionId = crypto.randomUUID();
+      url =
+        `wss://bedrock-agentcore.${this.cfg.region}.amazonaws.com/runtimes/` +
+        `${encodeURIComponent(this.cfg.voiceRuntimeArn)}/ws` +
+        `?X-Amzn-Bedrock-AgentCore-Runtime-Session-Id=${sessionId}`;
+      protocols = [`base64UrlBearerAuthorization.${base64Url(token)}`, 'base64UrlBearerAuthorization'];
+    }
+
+    const ws = protocols ? new WebSocket(url, protocols) : new WebSocket(url);
     this.ws = ws;
 
     let received = 0;
